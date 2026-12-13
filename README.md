@@ -4,12 +4,12 @@
 
 Choose a better People thumbnail in [Immich](https://immich.app/) by finding the largest detected face among a person's photos.
 
-The tool updates only the person's \`featureFaceAssetId\`. It does not rename, hide, merge, or delete people or photos.
+The tool updates only the person's `featureFaceAssetId`. It does not rename, hide, merge, or delete people or photos.
 
 ## Safety
 
-- Dry-run mode is the default. Nothing changes unless you pass \`--apply\`.
-- Start with a small \`--limit\` and review the proposed changes.
+- Dry-run mode is the default. Nothing changes unless you pass `--apply`.
+- Start with a small `--limit` and review the proposed changes.
 - Back up your Immich database before applying changes.
 - Use an Immich API key with only the permissions the installed Immich version requires to read people/assets and update people.
 - Keep your API key private. Do not commit it, paste it into an issue, or put it in the command line.
@@ -27,11 +27,11 @@ This project is independent and is not affiliated with or endorsed by the Immich
 
 Set your API key in the environment:
 
-\`\`\`bash
+```bash
 export IMMICH_API_KEY="your-api-key"
 # Optional; defaults to http://localhost:2283
 export IMMICH_URL="http://localhost:2283"
-\`\`\`
+```
 
 Create an API key in Immich from your account settings. Grant only the permissions needed by the endpoints supported by your Immich version.
 
@@ -39,48 +39,48 @@ Create an API key in Immich from your account settings. Grant only the permissio
 
 Preview up to five unnamed people without changing anything:
 
-\`\`\`bash
+```bash
 python3 best_face.py --limit 5
-\`\`\`
+```
 
 Apply the changes after reviewing the dry-run output:
 
-\`\`\`bash
+```bash
 python3 best_face.py --limit 5 --apply
-\`\`\`
+```
 
 Include people who already have a name:
 
-\`\`\`bash
+```bash
 python3 best_face.py --include-named --limit 10
-\`\`\`
+```
 
 Only update people whose best detected face is at least 80 pixels across its shorter dimension:
 
-\`\`\`bash
+```bash
 python3 best_face.py --min-face 80 --limit 10
-\`\`\`
+```
 
 ## Options
 
 | Option | Description | Default |
 |---|---|---:|
-| \`--limit N\` | Maximum number of people to process; must be greater than zero. | \`20\` |
-| \`--samples N\` | Maximum number of photos searched per person; must be greater than zero. | \`150\` |
-| \`--min-face PX\` | Skip people whose best face is smaller than this many pixels; zero disables the threshold. | \`0\` |
-| \`--include-named\` | Also process people who already have a name. | Off |
-| \`--apply\` | Write the selected thumbnail to Immich. Without it, the tool only previews. | Off |
-| \`--url URL\` | Immich server URL. Supports HTTP and HTTPS. | \`IMMICH_URL\` or \`http://localhost:2283\` |
+| `--limit N` | Maximum number of people to process; must be greater than zero. | `20` |
+| `--samples N` | Maximum number of photos searched per person; must be greater than zero. | `150` |
+| `--min-face PX` | Skip people whose best face is smaller than this many pixels; zero disables the threshold. | `0` |
+| `--include-named` | Also process people who already have a name. | Off |
+| `--apply` | Write the selected thumbnail to Immich. Without it, the tool only previews. | Off |
+| `--url URL` | Immich server URL. Supports HTTP and HTTPS. | `IMMICH_URL` or `http://localhost:2283` |
 
-The API key can be supplied as \`IMMICH_API_KEY\`. \`IMMICH_KEY\` is also accepted for compatibility with earlier versions.
+The API key can be supplied as `IMMICH_API_KEY`. `IMMICH_KEY` is also accepted for compatibility with earlier versions.
 
 ## Run tests
 
 The test suite uses only Python's standard library:
 
-\`\`\`bash
+```bash
 python3 -m unittest discover -s . -p 'test*.py' -v
-\`\`\`
+```
 
 ## Compatibility
 
